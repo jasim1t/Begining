@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      ADMIN_TOKEN_HASH: ${ADMIN_TOKEN_HASH:?Generate an Argon2id hash first}
+      TRUSTED_PROXY: "true"
+      LOG_FORMAT: json
+      RETENTION_DAYS: ${RETENTION_DAYS:-0}
+    volumes:
+      - messages:/data
+    networks: [backend]
+    stop_grace_period: 35s
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:3000/readyz]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  proxy:
+    image: caddy:2-alpine
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [default, backend]
+networks:
+  backend:
+    internal: true
+volumes:
+  messages:
+  caddy_data:
+  caddy_config:

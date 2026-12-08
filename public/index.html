@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>(()=>{let t;try{t=localStorage.getItem("portfolio-theme")}catch{}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="A personal portfolio and landing page.">
+  <title>Alex Morgan — Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- Sticky navigation keeps the page sections easy to reach. -->
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="Alex Morgan, home">AM<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Light mode</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- A concise introduction and a direct call to action. -->
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR NEW PROJECTS</p>
+        <h1><span class="hero-word">Thoughtful</span> <span class="hero-word">design.</span><br><span class="hero-line"><span class="hero-word">Meaningful</span> <span class="hero-word">impact.</span></span></h1>
+        <p class="hero-copy">Hi, I’m Alex — a designer and developer creating clear, human-friendly digital experiences.</p>
+        <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-core"><span>AM</span></div>
+        <span class="art-spark spark-one">✳</span>
+        <span class="art-spark spark-two">✦</span>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <!-- A short placeholder bio. -->
+    <section class="section container" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>Curious by nature.<br><span>Creative by choice.</span></h2>
+      </div>
+      <div class="about-copy reveal">
+        <p>I’m a multidisciplinary creative who loves turning complex ideas into simple, useful products. I bring thoughtful craft, a collaborative mindset, and a healthy curiosity to every project.</p>
+        <p>When I’m not at my desk, you’ll find me exploring a new city, collecting good books, or looking for the perfect cup of coffee.</p>
+      </div>
+    </section>
+
+    <!-- Three project cards make a simple, responsive portfolio grid. -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="projects-heading reveal">
+          <div class="section-heading">
+            <p class="eyebrow">A FEW RECENT FAVORITES</p>
+            <h2>Selected <span>projects.</span></h2>
+          </div>
+          <p class="heading-note">A little bit of strategy, design, and code.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-visual visual-lilac" aria-hidden="true"><span class="visual-shape shape-a"></span><span class="visual-shape shape-b"></span><span class="visual-caption">01 / BRAND</span></div>
+            <p class="project-type">BRAND IDENTITY · 2025</p>
+            <h3>Good Things Studio</h3>
+            <p>A warm, flexible identity for an independent creative studio.</p>
+            <a class="text-link" href="#contact">View project <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual visual-peach" aria-hidden="true"><span class="visual-shape shape-c"></span><span class="visual-shape shape-d"></span><span class="visual-caption">02 / DIGITAL</span></div>
+            <p class="project-type">PRODUCT DESIGN · 2024</p>
+            <h3>Daylight Journal</h3>
+            <p>A mindful journaling experience made for everyday moments.</p>
+            <a class="text-link" href="#contact">View project <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual visual-mint" aria-hidden="true"><span class="visual-shape shape-e"></span><span class="visual-shape shape-f"></span><span class="visual-caption">03 / WEB</span></div>
+            <p class="project-type">WEB DESIGN · 2024</p>
+            <h3>Fieldnotes Market</h3>
+            <p>A joyful online home for makers and thoughtfully made goods.</p>
+            <a class="text-link" href="#contact">View project <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Native required and email constraints are complemented by JavaScript feedback. -->
+    <section class="section container contact-section" id="contact">
+      <div class="contact-intro reveal">
+        <p class="eyebrow">HAVE A GOOD ONE IN MIND?</p>
+        <h2>Let’s make<br><span>it happen.</span></h2>
+        <p>Have a question or just want to say hello? Drop me a note and I’ll get back to you soon.</p>
+        <a class="contact-email" href="mailto:hello@example.com">hello@example.com <span aria-hidden="true">↗</span></a>
+      </div>
+      <form class="contact-form reveal" id="contact-form">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="Jane Smith" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" maxlength="254" required>
+
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="4" aria-describedby="message-counter" placeholder="Tell me a little about what you have in mind..." required></textarea>
+
+        <output class="character-counter" id="message-counter" for="message" aria-live="polite" aria-atomic="true">0 / 2000 characters</output>
+
+        <button class="button button-primary submit-button" type="submit"><span class="button-label">Send message</span> <span aria-hidden="true">↗</span></button>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- A small footer closes the page. -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="wordmark" href="#home" aria-label="Back to top">AM<span>.</span></a>
+      <p>© <span id="year"></span> Alex Morgan. Made with care.</p>
+      <a class="back-to-top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="toast-region" role="region" aria-label="Notifications"></div>
+</body>
+</html>

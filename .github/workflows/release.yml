@@ -1,0 +1,26 @@
+name: Static release binary
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  musl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: cargo build --release --locked --target x86_64-unknown-linux-musl
+      - run: file target/x86_64-unknown-linux-musl/release/hello_rust | tee binary-type.txt
+      - run: grep -Eq 'statically linked|static-pie linked' binary-type.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello_rust-linux-x86_64-musl
+          path: |
+            target/x86_64-unknown-linux-musl/release/hello_rust
+            public/

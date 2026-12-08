@@ -1,0 +1,6 @@
+{$SITE_ADDRESS::80} {
+    reverse_proxy app:3000 {
+        # The app trusts this value only because it has no published port.
+        header_up X-Forwarded-For {remote_host}
+    }
+}

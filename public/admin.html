@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>(()=>{let t;try{t=localStorage.getItem("portfolio-theme")}catch{}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Message inbox — Alex Morgan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- A minimal header links back to the public portfolio. -->
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="wordmark" href="/" aria-label="Alex Morgan, home">AM<span>.</span></a>
+      <a class="back-to-top" href="/">Back to portfolio ↗</a>
+    </nav>
+  </header>
+
+  <main class="container admin-page" id="main-content" tabindex="-1">
+    <section class="admin-heading">
+      <p class="eyebrow">PRIVATE INBOX</p>
+      <h1>Messages<span>.</span></h1>
+      <p>Enter your admin token to view contact form submissions, mark messages as read, or delete them.</p>
+    </section>
+
+    <!-- Session storage is opt-in; the token is always sent in a header. -->
+    <form class="admin-form" id="admin-form">
+      <label for="admin-token">Admin token</label>
+      <div class="admin-controls">
+        <input id="admin-token" name="token" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">Load messages <span aria-hidden="true">↗</span></button>
+      </div>
+      <label class="remember-label"><input id="remember-token" type="checkbox"> Remember for this session</label>
+    </form>
+
+    <div class="message-search" id="message-search-wrap" hidden>
+      <label for="message-search">Search loaded messages</label>
+      <input id="message-search" type="search" placeholder="Search name, email, or message">
+    </div>
+    <div class="filter-chips" id="message-filters" role="group" aria-label="Filter loaded messages" hidden>
+      <button class="message-action" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="message-action" type="button" data-filter="unread" aria-pressed="false">Unread</button>
+    </div>
+    <p class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+    <div class="message-list" id="message-list" role="region" aria-label="Contact messages"></div>
+    <button class="button message-load-more" id="load-more" type="button" hidden>Load more</button>
+  </main>
+  <div class="toast-region" role="region" aria-label="Notifications"></div>
+</body>
+</html>
